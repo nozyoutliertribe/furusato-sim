@@ -14,12 +14,6 @@ window.AFFILIATE_PORTALS = [
     description: "au PAY ふるさと納税の返礼品や寄付条件を確認できます。"
   },
   {
-    name: "さとふる",
-    officialUrl: "https://www.satofull.jp/",
-    affiliateUrl: "",
-    description: "返礼品の種類や自治体検索を比較しやすい主要ポータル。"
-  },
-  {
     name: "ふるさとチョイス",
     officialUrl: "https://www.furusato-tax.jp/",
     affiliateUrl: "",
