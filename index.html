@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJMC36MM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GTM-NJMC36MM');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ふるさと納税 控除上限額シミュレーター｜無料で簡単計算</title>
@@ -76,7 +83,7 @@
 
     <section id="affiliate-links" class="card content-section">
       <h2>ふるさと納税ポータル一覧</h2>
-      <p>各サービスの内容や寄付条件は、リンク先でご確認ください。</p>
+      <p>広告を含みます（PR）。各サービスの内容や寄付条件は、リンク先でご確認ください。</p>
       <div id="affiliate-link-list" class="portal-grid"></div>
       <p class="disclaimer">リンク先のサービス内容・利用条件は変更される場合があります。</p>
     </section>
@@ -108,12 +115,16 @@
         const banner = portal.affiliateImageUrl
           ? `<a class="portal-banner-link" href="${url}" target="_blank" rel="sponsored nofollow noopener"><img class="portal-banner" src="${portal.affiliateImageUrl}" alt="${portal.name}の広告（PR）" loading="lazy"></a>`
           : "";
+        const trackingPixel = portal.trackingPixelUrl
+          ? `<img class="portal-tracking-pixel" src="${portal.trackingPixelUrl}" width="1" height="1" alt="">`
+          : "";
 
         return `
           <article class="portal-card">
             <h3>${portal.name}${portal.affiliateUrl ? '<span class="pr-label">（PR）</span>' : ""}</h3>
             <p>${portal.description}</p>
             ${banner}
+            ${trackingPixel}
             <a class="aff-btn" href="${url}" target="_blank" rel="sponsored nofollow noopener">${label}</a>
           </article>`;
       }).join("");
