@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>年収別ふるさと納税 控除上限額早見表</title><meta name="description" content="年収別・家族構成別のふるさと納税の控除上限額目安を早見表で確認できます。"><link rel="stylesheet" href="css/style.css"></head>
+<body><div id="site-header"></div><main class="container">
+<section class="hero"><h1>年収別・家族構成別 控除上限額早見表</h1><p>概算の目安です。給与所得控除と社保料控除を概算し、扶養家族の有無を反映しています。</p></section>
+<section class="card"><div class="table-wrap"><table id="income-table"><thead><tr><th>年収</th><th>独身・扶養なし</th><th>配偶者あり</th><th>配偶者＋高校生1人</th><th>共働き＋高校生1人</th></tr></thead><tbody></tbody></table></div></section>
+<section class="card content-section"><h2>早見表の読み方</h2><p>住宅ローン控除、iDeCo、医療費控除などがある場合は、上限額が下がる可能性があります。正確な金額は住民税決定通知書や市区町村の案内で確認してください。</p><p><a class="aff-btn" href="index.html">詳細条件で再計算する</a></p></section>
+</main><div id="site-footer"></div><script src="js/layout.js"></script>
+<script>
+function deduction(income) {
+ if(income<=162.5)return 55;
+ if(income<=180)return income*.4-10;
+ if(income<=360)return income*.3+8;
+ if(income<=660)return income*.2+44;
+ if(income<=850)return income*.1+110;
+ return 195;
+}
+function taxRate(t){if(t<=195)return .05105;if(t<=330)return .1021;if(t<=695)return .2042;if(t<=900)return .23483;if(t<=1800)return .33693;return .4084;}
+function limit(income,personal){
+ const employment=Math.max(0,income-deduction(income));
+ const residentTaxable=Math.max(0,employment-income*.15-personal);
+ const resident=residentTaxable*.10;
+ const incomeTaxable=Math.max(0,residentTaxable-5);
+ const denominator=.90-taxRate(incomeTaxable);
+ if(resident<=0||denominator<=0)return 0;
+ return Math.floor((resident*10000*.20/denominator+2000)/1000)*1000;
+}
+const incomes=[300,400,500,600,700,800,900,1000,1200,1500];
+const rows=incomes.map(income=>{
+ const vals=[limit(income,43),limit(income,76),limit(income,109),limit(income,76)];
+ return `<tr><td>${income.toLocaleString()}万円</td>${vals.map(v=>`<td>${v.toLocaleString()}円</td>`).join("")}</tr>`;
+});
+document.querySelector("#income-table tbody").innerHTML=rows.join("");
+</script></body></html>

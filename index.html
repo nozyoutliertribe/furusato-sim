@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ふるさと納税 控除上限額シミュレーター｜無料で簡単計算</title>
+  <meta name="description" content="年収・家族構成・iDeCo・住宅ローン控除・医療費からふるさと納税の控除上限額の目安を無料で計算します。">
+  <link rel="canonical" href="https://example.com/index.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="ふるさと納税 控除上限額シミュレーター">
+  <meta property="og:description" content="年収・家族構成・各種控除からふるさと納税の上限額目安を無料で計算できます。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-preset="default">
+  <div id="site-header"></div>
+  <main class="container">
+    <section class="hero">
+      <h1>ふるさと納税 控除上限額シミュレーター</h1>
+      <p>年収や家族構成などを入力し、自己負担2,000円が目安となる寄付額を概算します。</p>
+    </section>
+
+    <section class="card simulator-box">
+      <form id="sim-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="income">給与収入（額面・税込年収）</label>
+            <div class="input-with-unit">
+              <input type="number" id="income" min="100" max="5000" step="10" value="500" required>
+              <span>万円</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="family">家族構成</label>
+            <select id="family">
+              <option value="single">独身・扶養家族なし</option>
+              <option value="spouse">夫婦（配偶者所得103万円以下）</option>
+              <option value="spouse_child1">夫婦＋高校生1人（一般扶養）</option>
+              <option value="spouse_child_univ">夫婦＋大学生1人（特定扶養）</option>
+              <option value="double_child1">共働き＋高校生1人</option>
+            </select>
+          </div>
+          <details class="advanced-options">
+            <summary>詳細条件を追加する（iDeCo・住宅ローン・医療費）</summary>
+            <div class="advanced-grid">
+              <div class="form-group">
+                <label for="ideco">iDeCo等の年間掛金</label>
+                <div class="input-with-unit"><input type="number" id="ideco" min="0" max="100" value="0"><span>万円</span></div>
+              </div>
+              <div class="form-group">
+                <label for="housing">住宅ローン控除による住民税控除額（年間）</label>
+                <div class="input-with-unit"><input type="number" id="housing" min="0" max="50" value="0"><span>万円</span></div>
+              </div>
+              <div class="form-group">
+                <label for="medical">医療費控除の対象額</label>
+                <div class="input-with-unit"><input type="number" id="medical" min="0" max="200" value="0"><span>万円</span></div>
+              </div>
+            </div>
+          </details>
+          <button type="submit" class="btn-primary">控除上限額を計算する</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result-area" class="card result-box" aria-live="polite">
+      <h2>シミュレーション結果（目安）</h2>
+      <div class="result-highlight">
+        <p class="result-label">控除上限額の目安</p>
+        <p class="result-amount"><span id="limit-amount">0</span> 円</p>
+        <p class="result-sub">安全ライン目安（9割）：<strong id="safe-amount">0</strong> 円</p>
+      </div>
+      <div id="gift-suggestion" class="suggestion-box"></div>
+      <p class="disclaimer">※給与所得者向け概算です。社会保険料や所得控除、市民税の都道府県・市区町村差により実際の限度額は変動します。</p>
+    </section>
+
+    <section id="affiliate-links" class="card content-section">
+      <h2>ふるさと納税ポータル一覧</h2>
+      <p>各サービスの内容や寄付条件は、リンク先でご確認ください。</p>
+      <div id="affiliate-link-list" class="portal-grid"></div>
+      <p class="disclaimer">リンク先のサービス内容・利用条件は変更される場合があります。</p>
+    </section>
+
+    <section class="content-section card">
+      <h2>控除上限額の考え方</h2>
+      <p>ふるさと納税では、寄付額のうち原則として自己負担2,000円を超える部分が所得税・住民税から控除されます。上限額は住民税の所得割額や所得税率、住宅ローン控除などの併用状況で変わります。</p>
+      <h3>上限額に影響する主な項目</h3>
+      <ul>
+        <li>給与収入と給与所得控除</li>
+        <li>配偶者・扶養親族の状況</li>
+        <li>iDeCo・医療費・生命保険料などの所得控除</li>
+        <li>住宅ローン控除や他の寄附金控除</li>
+      </ul>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/affiliate-links.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const list = document.getElementById("affiliate-link-list");
+      if (!list || !window.AFFILIATE_PORTALS) return;
+
+      list.innerHTML = window.AFFILIATE_PORTALS.map(portal => {
+        const url = portal.affiliateUrl || portal.officialUrl;
+        const label = `${portal.name}を見る`;
+        const banner = portal.affiliateImageUrl
+          ? `<a class="portal-banner-link" href="${url}" target="_blank" rel="sponsored nofollow noopener"><img class="portal-banner" src="${portal.affiliateImageUrl}" alt="${portal.name}の広告（PR）" loading="lazy"></a>`
+          : "";
+
+        return `
+          <article class="portal-card">
+            <h3>${portal.name}${portal.affiliateUrl ? '<span class="pr-label">（PR）</span>' : ""}</h3>
+            <p>${portal.description}</p>
+            ${banner}
+            <a class="aff-btn" href="${url}" target="_blank" rel="sponsored nofollow noopener">${label}</a>
+          </article>`;
+      }).join("");
+    });
+  </script>
+  <script src="js/calculator.js"></script>
+</body>
+</html>

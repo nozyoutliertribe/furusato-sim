@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/index.html</loc></url>
+  <url><loc>https://example.com/solo.html</loc></url>
+  <url><loc>https://example.com/family-child.html</loc></url>
+  <url><loc>https://example.com/table-nenshu.html</loc></url>
+  <url><loc>https://example.com/guide-logic.html</loc></url>
+  <url><loc>https://example.com/faq.html</loc></url>
+  <url><loc>https://example.com/about.html</loc></url>
+  <url><loc>https://example.com/privacy.html</loc></url>
+  <url><loc>https://example.com/contact.html</loc></url>
+</urlset>

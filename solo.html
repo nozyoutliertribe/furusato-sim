@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>独身・単身者向けふるさと納税 上限額シミュレーター</title>
+<meta name="description" content="扶養家族のない独身・単身者向けにふるさと納税の控除上限額の目安を計算します。">
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-preset="solo"><div id="site-header"></div>
+<main class="container">
+<section class="hero"><h1>独身・単身者向け 控除上限額シミュレーター</h1><p>扶養家族なしの独身・単身者を想定した初期値で概算します。</p></section>
+<section class="card"><form id="sim-form">
+<div class="form-grid">
+<div class="form-group"><label for="income">給与収入（万円）</label><div class="input-with-unit"><input id="income" type="number" min="100" max="5000" step="10" value="450" required><span>万円</span></div></div>
+<div class="form-group"><label for="family">家族構成</label><select id="family"><option value="single">独身・扶養家族なし</option><option value="spouse">配偶者あり</option><option value="spouse_child1">配偶者＋高校生1人</option><option value="double_child1">共働き＋高校生1人</option></select></div>
+<details class="advanced-options"><summary>詳細条件</summary><div class="advanced-grid">
+<div class="form-group"><label for="ideco">iDeCo等</label><div class="input-with-unit"><input id="ideco" type="number" min="0" max="100" value="0"><span>万円</span></div></div>
+<div class="form-group"><label for="housing">住宅ローン控除による住民税控除額</label><div class="input-with-unit"><input id="housing" type="number" min="0" value="0"><span>万円</span></div></div>
+<div class="form-group"><label for="medical">医療費控除</label><div class="input-with-unit"><input id="medical" type="number" value="0"><span>万円</span></div></div>
+</div></details><button class="btn-primary" type="submit">控除上限額を計算する</button></div></form></section>
+<section id="result-area" class="card"><h2>シミュレーション結果（目安）</h2><div class="result-highlight"><p class="result-label">控除上限額</p><p class="result-amount"><span id="limit-amount">0</span> 円</p><p>安全ライン（9割）：<strong id="safe-amount">0</strong> 円</p></div><div id="gift-suggestion" class="suggestion-box"></div><p class="disclaimer">※概算です。実際の寄付上限額は住民税決定通知書や自治体情報で確認してください。</p></section>
+</main><div id="site-footer"></div><script src="js/layout.js"></script><script src="js/presets.js"></script><script src="js/calculator.js"></script></body></html>
