@@ -259,6 +259,12 @@ select {
   margin-top: 14px;
 }
 
+.portal-tracking-pixel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
 .portal-card {
   padding: 14px;
   background: #fff;
