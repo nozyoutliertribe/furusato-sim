@@ -7,6 +7,13 @@ window.AFFILIATE_PORTALS = [
     description: "ポイント還元や楽天市場との連携を重視する方向け。"
   },
   {
+    name: "au PAY ふるさと納税",
+    affiliateUrl: "https://px.a8.net/svt/ejp?a8mat=4BIHVM+HV0XE+54OC+5ZMCH",
+    affiliateImageUrl: "https://www24.a8.net/svt/bgt?aid=261203458030&wid=001&eno=01&mid=s00000023934001006000&mc=1",
+    trackingPixelUrl: "https://www17.a8.net/0.gif?a8mat=4BIHVM+HV0XE+54OC+5ZMCH",
+    description: "au PAY ふるさと納税の返礼品や寄付条件を確認できます。"
+  },
+  {
     name: "さとふる",
     officialUrl: "https://www.satofull.jp/",
     affiliateUrl: "",
@@ -19,33 +26,10 @@ window.AFFILIATE_PORTALS = [
     description: "チケットや分割寄付など独自機能を持つ主要ポータル。"
   },
   {
-    name: "ふるなび",
-    officialUrl: "https://furunavi.jp/",
-    affiliateUrl: "",
-    description: "ふるなびマネーや旅行・カタログなど独自特典が特徴。"
+    name: "ふるさと本舗",
+    affiliateUrl: "https://px.a8.net/svt/ejp?a8mat=4BIHVM+ZQ12Q+5IMU+60WN5",
+    affiliateImageUrl: "https://www23.a8.net/svt/bgt?aid=261203458060&wid=001&eno=01&mid=s00000025743001012000&mc=1",
+    trackingPixelUrl: "https://www19.a8.net/0.gif?a8mat=4BIHVM+ZQ12Q+5IMU+60WN5",
+    description: "ふるさと本舗の返礼品や寄付条件を確認できます。"
   },
-  {
-    name: "Yahoo!ふるさと納税",
-    officialUrl: "https://furusato.yahoo.co.jp/",
-    affiliateUrl: "",
-    description: "Yahoo! JAPAN連携で利用する主要ポータルの候補。"
-  },
-  {
-    name: "セゾンのふるさと納税",
-    officialUrl: "https://furusato.saisoncard.co.jp/",
-    affiliateUrl: "",
-    description: "セゾンカード会員向け特典やカード連携を持つポータル。"
-  },
-  {
-    name: "ふるさとプレミアム",
-    officialUrl: "https://furusato-premium.jp/",
-    affiliateUrl: "",
-    description: "旅行や宿泊などプレミアムな返礼品を比較する候補。"
-  },
-  {
-    name: "ANAのふるさと納税",
-    officialUrl: "https://furusato.ana.co.jp/",
-    affiliateUrl: "",
-    description: "ANAマイルなど航空連携特典を重視する方向け。"
-  }
 ];
